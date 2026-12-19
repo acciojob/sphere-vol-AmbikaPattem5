@@ -1,13 +1,15 @@
 function volume_sphere() {
     //Write your code here
-	let radius = document.getElementById("radius").value;
-	if(radius >=0 typeof(radius) == Number){
+	let radiusInput = document.getElementById("radius").value;
+	let radius = Number(radiusInput);
 	let volume = document.getElementById("volume");
-	voume.textContent = Number(Math.floor((4/3)*3.14*(radius ** 3)).tofixed(4));
+	if(radius === "" || !Number.isFinite(radius) || radius<0){
+		volume.value = "NaN";
+		return;
 	}
-	else{
-		voume.textContent = "NaN"
-	}
+	let result = (4/3)*Math.PI*(radius ** 3);
+	volume.value = result.toFixed(4);
+	
   
 } 
 
